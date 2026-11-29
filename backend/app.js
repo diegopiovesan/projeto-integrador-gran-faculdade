@@ -45,8 +45,9 @@ app.post('/api/produtos/:id/fornecedores', associacaoController.associarForneced
 app.delete('/api/produtos/:id/fornecedores/:fornecedorId', associacaoController.desassociarFornecedorDoProduto);
 
 // Inicia o servidor
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}/`);
+const HOST = '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`Servidor rodando na porta ${PORT} (host: ${HOST})`);
 });
 
 module.exports = app;

@@ -4,7 +4,7 @@
   "description": "Sistema de Controle de Estoque - Faculdade Gran",
   "main": "backend/app.js",
   "scripts": {
-    "start": "node backend/app.js",
+    "start": "cd backend && npm install && node app.js",
     "build": "cd backend && npm install"
   },
   "dependencies": {

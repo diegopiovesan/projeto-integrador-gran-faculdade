@@ -69,6 +69,32 @@ db.serialize(() => {
       FOREIGN KEY (produto_id) REFERENCES produtos (id) ON DELETE CASCADE
     )
   `);
+
+  // Seed automático inicial para garantir dados persistentes em novos deploys
+  db.get('SELECT COUNT(*) as total FROM fornecedores', (err, row) => {
+    if (!err && row && row.total === 0) {
+      db.run(`
+        INSERT OR IGNORE INTO fornecedores (id, nome, cnpj, endereco, telefone, email, contato_principal)
+        VALUES (1, 'Fertilizantes Agro Brasil Ltda', '14.285.714/0001-05', 'Av. Brasil, 4500 - Distrito Industrial - MG', '(34) 3321-4500', 'vendas@fertilizantesagrobrasil.com.br', 'Roberto Mendes')
+      `);
+
+      db.run(`
+        INSERT OR IGNORE INTO produtos (id, nome, codigo_barras, descricao, quantidade, categoria, data_validade, preco)
+        VALUES (1, 'Adubo Fertilizante NPK 10-10-10 (Saco 50kg)', '7898901234567', 'Fertilizante mineral misto para lavoura e plantio - Proagro', 5, 'Insumos Agrícolas', '2027-12-31', 149.00)
+      `);
+
+      db.run(`
+        INSERT OR IGNORE INTO produto_fornecedor (produto_id, fornecedor_id)
+        VALUES (1, 1)
+      `);
+
+      db.run(`
+        INSERT OR IGNORE INTO movimentacoes_estoque (produto_id, tipo, quantidade, motivo)
+        VALUES (1, 'ENTRADA', 5, 'Estoque inicial de implantação - Proagro')
+      `);
+      console.log('Seed inicial executado com sucesso.');
+    }
+  });
 });
 
 module.exports = db;

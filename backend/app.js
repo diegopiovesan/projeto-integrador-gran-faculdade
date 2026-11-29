@@ -32,6 +32,11 @@ app.put('/api/fornecedores/:id', fornecedorController.atualizarFornecedor);
 app.delete('/api/fornecedores/:id', fornecedorController.deletarFornecedor);
 
 // ================= ROTAS DE PRODUTOS =================
+// Rotas específicas primeiro (antes de :id)
+app.get('/api/produtos/alertas/estoque-baixo', produtoController.alertasEstoqueBaixo);
+app.get('/api/produtos/:id/movimentacoes', produtoController.listarMovimentacoes);
+app.post('/api/produtos/:id/movimentacoes', produtoController.registrarMovimentacao);
+
 app.get('/api/produtos', produtoController.listarProdutos);
 app.get('/api/produtos/:id', produtoController.obterProdutoPorId);
 app.post('/api/produtos', produtoController.cadastrarProduto);

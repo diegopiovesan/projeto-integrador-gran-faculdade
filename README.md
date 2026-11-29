@@ -133,3 +133,6 @@ npm run dev
 | `GET` | `/api/produtos/:id/fornecedores` | Lista fornecedores de um produto |
 | `POST` | `/api/produtos/:id/fornecedores` | Associa fornecedor a um produto |
 | `DELETE` | `/api/produtos/:id/fornecedores/:fornecedorId` | Desassocia fornecedor do produto |
+| `GET` | `/api/produtos/alertas/estoque-baixo` | **[Novo]** Alerta de estoque baixo / ruptura para compras (query `?limite=10`) |
+| `POST` | `/api/produtos/:id/movimentacoes` | **[Novo]** Registra entrada/saída de estoque e atualiza saldo auditável |
+| `GET` | `/api/produtos/:id/movimentacoes` | **[Novo]** Consulta histórico de movimentações do produto |

@@ -56,6 +56,19 @@ db.serialize(() => {
       UNIQUE(produto_id, fornecedor_id)
     )
   `);
+
+  // Tabela de Movimentações de Estoque (Nova Feature Extensionista - Proagro)
+  db.run(`
+    CREATE TABLE IF NOT EXISTS movimentacoes_estoque (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      produto_id INTEGER NOT NULL,
+      tipo VARCHAR(20) NOT NULL,
+      quantidade INTEGER NOT NULL,
+      motivo TEXT,
+      criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (produto_id) REFERENCES produtos (id) ON DELETE CASCADE
+    )
+  `);
 });
 
 module.exports = db;

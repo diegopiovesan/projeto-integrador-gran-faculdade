@@ -131,6 +131,7 @@ npm run dev
 | `PUT` | `/api/produtos/:id` | Atualiza dados do produto |
 | `DELETE` | `/api/produtos/:id` | Remove um produto |
 | `GET` | `/api/produtos/:id/fornecedores` | Lista fornecedores de um produto |
+| `GET` | `/api/fornecedores/:id/produtos` | Lista todos os produtos fornecidos por um determinado fornecedor |
 | `POST` | `/api/produtos/:id/fornecedores` | Associa fornecedor a um produto |
 | `DELETE` | `/api/produtos/:id/fornecedores/:fornecedorId` | Desassocia fornecedor do produto |
 | `GET` | `/api/produtos/alertas/estoque-baixo` | **[Novo]** Alerta de estoque baixo / ruptura para compras (query `?limite=10`) |

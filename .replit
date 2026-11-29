@@ -1,0 +1,12 @@
+entrypoint = "backend/app.js"
+modules = ["nodejs-20"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["sh", "-c", "cd backend && npm install && node app.js"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80

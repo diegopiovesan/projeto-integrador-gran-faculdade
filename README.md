@@ -2,7 +2,7 @@
 ## Projeto Disciplina Projeto Integrador: Full Stack
 
 **Aluno:** Diego Piovesan  
-**Curso:** Tecnologia em Desenvolvimento Full Stack  
+**Curso:** Análise e Desenvolvimento de Sistemas  
 **Instituição:** Gran Faculdade  
 **Tema:** Sistema de Controle de Estoque (Produtos, Fornecedores e Associação N:N)
 

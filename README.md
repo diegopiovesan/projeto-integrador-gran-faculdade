@@ -83,7 +83,16 @@ projeto-integrador-estoque/
 
 ---
 
-## 🔧 Como Executar o Projeto
+## 🌐 Acesso em Nuvem (Deploy Ativo)
+
+Para testes imediatos sem necessidade de instalação local, a API REST já está hospedada e em execução contínua em ambiente de nuvem:
+* **URL Base da API:** `https://projeto-integrador-gran-faculdade-production.up.railway.app`
+* **Teste Raiz (Status):** [https://projeto-integrador-gran-faculdade-production.up.railway.app/](https://projeto-integrador-gran-faculdade-production.up.railway.app/)
+* **Pronto para testes via:** Insomnia, Postman ou cURL (sem necessidade de autenticação).
+
+---
+
+## 🔧 Como Executar o Projeto Localmente
 
 ### Pré-requisitos
 * **Node.js** instalado (versão LTS recomendada).

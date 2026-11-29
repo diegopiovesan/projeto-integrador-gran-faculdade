@@ -1,1 +1,1 @@
-web: cd backend && npm install && node app.js
+web: node backend/app.js
